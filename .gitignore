@@ -1,2 +1,5 @@
-skills/promo-skill/data/*.jsonl
+skills/promo-skill/data/*
+!skills/promo-skill/data/.gitkeep
+**/style_profile.md
+**/voice_quick.md
 .DS_Store

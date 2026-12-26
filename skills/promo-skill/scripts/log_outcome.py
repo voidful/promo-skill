@@ -51,6 +51,8 @@ def main():
         row = {"type": "snapshot", "ts": now, "url": args.url}
         row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads")
                     if getattr(args, k) is not None})
+        if len(row) <= 3:
+            print("拒絕空 update：至少給一個指標"); raise SystemExit(1)
         append(row); print("snapshot", args.url)
     else:
         posts = [r for r in load() if r["type"] == "post"
