@@ -1,6 +1,6 @@
 ---
 name: promo-skill
-description: 宣傳獨立開發者的各種專案（app、開源模型、工具、研究）。使用者說「宣傳」「推廣」「寫貼文」「發 Threads/FB」「記錄成效」「比較貼文」「排內容」時使用。短、吸引人、參考高曝光帖文、不說缺點。
+description: 宣傳獨立開發者的各種專案（app、開源模型、工具、研究）。使用者說「宣傳」「推廣」「寫貼文」「發 Threads/FB」「記錄成效」「比較貼文」「排內容」時使用。短、吸引人、參考高曝光帖文、不說缺點。Promote a product/app/open-source project with short attention-grabbing posts, demos and outcome tracking.
 ---
 
 # Promo Skill
@@ -49,7 +49,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 ## 參考文件索引
 - formulas.md 公式庫 F1-F13｜hooks.md 鉤子庫｜media.md 圖文影音
 - platforms.md 平台指南｜launch.md 上線 playbook｜calendar.md 內容日曆
-- comments.md 留言運營｜checklist.md 發布檢查｜audience-test.md 模擬受眾
+- comments.md 留言運營｜glossary.md 術語/English｜checklist.md 發布檢查｜audience-test.md 模擬受眾
 - rules.md 規則｜evaluation.md 評估｜planning.md 規劃｜voice.md 聲線｜projects.md 專案卡
 
 ## 平台差異

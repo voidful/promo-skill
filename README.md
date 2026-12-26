@@ -23,7 +23,7 @@ cp -r skills/promo-skill ~/.codex/skills/
 
 ## 結構
 
-- `skills/promo-skill/SKILL.md` — 主流程（六模式）
+- `skills/promo-skill/SKILL.md` — 主流程（七模式）
 - `skills/promo-skill/references/formulas.md` — 貼文公式庫
 - `skills/promo-skill/references/projects.md` — 專案資料卡（填自己的）
 - `skills/promo-skill/scripts/log_outcome.py` — 成效記錄（本機 JSONL）

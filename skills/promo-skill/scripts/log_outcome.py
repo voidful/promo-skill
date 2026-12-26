@@ -26,11 +26,11 @@ def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
-    for k in ("platform", "project", "formula", "url", "text"):
+    for k in ("platform", "project", "formula", "url", "text", "media_type", "goal", "hook", "cta", "published_at"):
         a.add_argument(f"--{k}", required=(k in ("platform", "project", "url")))
     u = sub.add_parser("update")
     u.add_argument("--url", required=True)
-    for k in ("views", "likes", "comments", "shares"):
+    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads"):
         u.add_argument(f"--{k}", type=int)
     l = sub.add_parser("list")
     l.add_argument("--platform"); l.add_argument("--project")
@@ -41,12 +41,15 @@ def main():
         text = args.text or ""
         append({"type": "post", "ts": now, "platform": args.platform,
                 "project": args.project, "formula": args.formula, "url": args.url,
-                "text_len": len(text),
+                "media_type": args.media_type, "goal": args.goal,
+                "hook": args.hook, "cta": args.cta,
+                "published_at": args.published_at or now,
+                "text": text, "text_len": len(text),
                 "text_sha256": hashlib.sha256(text.encode()).hexdigest() if text else None})
         print("logged", args.url)
     elif args.cmd == "update":
         row = {"type": "snapshot", "ts": now, "url": args.url}
-        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares")
+        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads")
                     if getattr(args, k) is not None})
         append(row); print("snapshot", args.url)
     else:

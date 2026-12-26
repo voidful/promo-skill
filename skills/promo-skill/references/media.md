@@ -25,7 +25,7 @@
 ## 每個專案的 demo 題材庫
 - InkLayer：手寫→PDF 批註→EPUB 同一畫布切換的連續動作；檔案在自己雲端
 - PostGuide：隨手拍 vs 構圖教練修正後對比
-- BlueMagpie：3 秒錄音 → 台語合成即時播放；一段 prompt 接入
+- BlueMagpie：3–10 秒錄音 → 台語合成即時播放；一段 prompt 接入
 - 研究專案：輸入→輸出即時變化（音訊生成波形、模型 demo）
 - 開源 skill：終端機一行指令 → 結果出現
 
