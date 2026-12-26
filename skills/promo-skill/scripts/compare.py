@@ -21,7 +21,9 @@ if not groups:
     print("無可比案例（需要同平台且有成效快照）"); raise SystemExit
 for (platform, formula), ss in sorted(groups.items()):
     likes = [s["likes"] for s in ss]
-    views = [s["views"] for s in ss if s.get("views")]
+    views = [s["views"] for s in ss if s.get("views") is not None]
+    if len(ss) < 3:
+        print(platform, formula, "n=", len(ss), "樣本太少，只列原始值:", likes); continue
     print(platform, formula, "n=", len(ss),
           "likes_median=", statistics.median(likes),
           "views_median=", statistics.median(views) if views else None)
