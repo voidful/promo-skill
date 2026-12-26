@@ -10,7 +10,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 2. **痛點開場**：先讓同溫層點頭（「買了素材卻不相容」「剪片改一個字要重跑」），再給解法。
 3. **數字當證據**：體積、速度、價格、stars、讚數——具體數字比形容詞傳播。
 4. **短**：Threads/FB 推廣文以 3-6 行為限，一個賣點一篇，不貪多。
-5. **不說缺點**：推廣文只講為什麼值得試；限制留給文件與回覆。
+5. **不說缺點**：推廣文只講為什麼值得試；但隱瞞付費牆/訂閱價格/利益關係是誤導，揭露義務優先。
 6. **連載感**：同一專案拆成多天 demo（功能 A → 功能 B → 感謝/進度），像追劇。
 7. **連結放留言**：FB 社群貼文正文不放連結，留言才放（避免降觸及與版規問題）。
 
@@ -32,7 +32,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 數字證據是選填：沒有查證過的數字就不用，絕不為了填公式槽捏造。每個宣稱記 claim ledger：宣稱｜來源｜查證日期。
 
 ## 快速發一篇（預設路徑）
-1. Intake 四問 → 2. 選公式寫 3-6 行草稿 → 3. 給使用者確認 → 4. 發布或交草稿請使用者貼回 URL
+1. Intake 四問 → 2. 選公式寫 3-6 行草稿 → 3. 過 checklist（揭露/授權/可及性）→ 4. 給使用者確認 → 5. 發布或交草稿請使用者貼回 URL
 5. 記錄：`python3 <skill目錄>/scripts/log_outcome.py add --platform threads --project <專案> --formula <F> --media_type <video|image|text> --goal <reach|discussion|downloads|stars> --url <URL> --text-file <全文檔案>`
 6. 24/72h 補快照：`python3 <skill目錄>/scripts/log_outcome.py update --url <URL> --views N --likes N --comments N`
 
