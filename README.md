@@ -1,4 +1,4 @@
-# lam-promo skill
+# promo-skill skill
 
 把獨立開發者的產品推廣系統化：先展示、後解釋；痛點開場、數字證據、成效閉環。
 
@@ -9,11 +9,11 @@
 
 Claude Code：
 ```sh
-cp -r skills/lam-promo ~/.claude/skills/
+cp -r skills/promo-skill ~/.claude/skills/
 ```
 Codex：
 ```sh
-cp -r skills/lam-promo ~/.codex/skills/
+cp -r skills/promo-skill ~/.codex/skills/
 ```
 
 ## 使用
@@ -23,11 +23,11 @@ cp -r skills/lam-promo ~/.codex/skills/
 
 ## 結構
 
-- `skills/lam-promo/SKILL.md` — 主流程（六模式）
-- `skills/lam-promo/references/formulas.md` — 貼文公式庫
-- `skills/lam-promo/references/projects.md` — 專案資料卡（填自己的）
-- `skills/lam-promo/scripts/log_outcome.py` — 成效記錄（本機 JSONL）
-- `skills/lam-promo/data/` — 私人成效數據（gitignore，不公開）
+- `skills/promo-skill/SKILL.md` — 主流程（六模式）
+- `skills/promo-skill/references/formulas.md` — 貼文公式庫
+- `skills/promo-skill/references/projects.md` — 專案資料卡（填自己的）
+- `skills/promo-skill/scripts/log_outcome.py` — 成效記錄（本機 JSONL）
+- `skills/promo-skill/data/` — 私人成效數據（gitignore，不公開）
 
 ## License
 MIT
