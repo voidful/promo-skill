@@ -1,0 +1,33 @@
+# lam-promo skill
+
+把獨立開發者的產品推廣系統化：先展示、後解釋；痛點開場、數字證據、成效閉環。
+
+靈感來自公開案例研究（Hao0321 的 social-post / Editkin / Myriakin 生態），
+但公式、聲線與數據皆為本專案原創，私人成效數據只存本機、不進 repo。
+
+## 安裝
+
+Claude Code：
+```sh
+cp -r skills/lam-promo ~/.claude/skills/
+```
+Codex：
+```sh
+cp -r skills/lam-promo ~/.codex/skills/
+```
+
+## 使用
+
+對 agent 說：「幫我宣傳 InkLayer」「寫一篇 Threads 推廣文」「記錄這篇成效」
+「比較最近幾篇哪篇最好」即可觸發對應模式。
+
+## 結構
+
+- `skills/lam-promo/SKILL.md` — 主流程（六模式）
+- `skills/lam-promo/references/formulas.md` — 貼文公式庫
+- `skills/lam-promo/references/projects.md` — 專案資料卡（填自己的）
+- `skills/lam-promo/scripts/log_outcome.py` — 成效記錄（本機 JSONL）
+- `skills/lam-promo/data/` — 私人成效數據（gitignore，不公開）
+
+## License
+MIT

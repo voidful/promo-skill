@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""記錄貼文成效到本機 data/outcomes.jsonl（append-only，不覆蓋）。
+用法：
+  log_outcome.py add --platform threads --project inklayer --formula F4 \
+      --url https://... --text "貼文全文"
+  log_outcome.py update --url https://... --views 1234 --likes 56 --comments 7
+  log_outcome.py list [--platform threads] [--project inklayer]
+"""
+import argparse, hashlib, json, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "outcomes.jsonl"
+
+def load():
+    if not DATA.exists():
+        return []
+    return [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+def append(row):
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    with DATA.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add")
+    for k in ("platform", "project", "formula", "url", "text"):
+        a.add_argument(f"--{k}", required=(k in ("platform", "project", "url")))
+    u = sub.add_parser("update")
+    u.add_argument("--url", required=True)
+    for k in ("views", "likes", "comments", "shares"):
+        u.add_argument(f"--{k}", type=int)
+    l = sub.add_parser("list")
+    l.add_argument("--platform"); l.add_argument("--project")
+    args = p.parse_args()
+    now = datetime.now(timezone.utc).isoformat()
+
+    if args.cmd == "add":
+        text = args.text or ""
+        append({"type": "post", "ts": now, "platform": args.platform,
+                "project": args.project, "formula": args.formula, "url": args.url,
+                "text_len": len(text),
+                "text_sha256": hashlib.sha256(text.encode()).hexdigest() if text else None})
+        print("logged", args.url)
+    elif args.cmd == "update":
+        row = {"type": "snapshot", "ts": now, "url": args.url}
+        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares")
+                    if getattr(args, k) is not None})
+        append(row); print("snapshot", args.url)
+    else:
+        posts = [r for r in load() if r["type"] == "post"
+                 and (not args.platform or r["platform"] == args.platform)
+                 and (not args.project or r["project"] == args.project)]
+        snaps = {}
+        for r in load():
+            if r["type"] == "snapshot":
+                snaps[r["url"]] = r
+        for r in posts:
+            s = snaps.get(r["url"], {})
+            print(r["ts"][:10], r["platform"], r["project"], r.get("formula"),
+                  "views", s.get("views"), "likes", s.get("likes"),
+                  "comments", s.get("comments"), r["url"])
+
+if __name__ == "__main__":
+    main()
