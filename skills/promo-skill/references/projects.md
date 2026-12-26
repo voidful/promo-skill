@@ -25,3 +25,15 @@ CultureLog 台灣文化手帳、PopCube、DreamCue 清醒夢練習、黑熊聽�
 
 ## 研究/OpenFormosa
 - Barbet、gongguan-town、FdAudio 等：推廣以 demo 與數字為主，論文連結放留言
+
+## 新專案卡模板（寫到 projects.local.md，不要寫進本檔——本檔會公開）
+```
+## <專案名>
+- 定位：一句話
+- 賣點：
+- 數字證據：（宣稱｜來源｜查證日期，沒查證不寫）
+- 價格/授權：
+- 連結：（查證網域）
+- 用戶：
+- 注意：揭露事項/限制
+```
