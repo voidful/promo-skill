@@ -39,6 +39,10 @@ def main():
 
     if args.cmd == "add":
         args.platform = (args.platform or "").strip().lower()
+        if args.media_type: args.media_type = args.media_type.strip().lower()
+        if args.goal: args.goal = args.goal.strip().lower()
+        if args.project: args.project = args.project.strip().lower()
+        args.url = args.url.strip().rstrip("/")
         if args.formula: args.formula = args.formula.strip().upper()
         if args.platform not in ("threads","facebook","instagram","x","github","appstore"):
             print("platform 必須是 threads/facebook/instagram/x/github/appstore"); raise SystemExit(1)
