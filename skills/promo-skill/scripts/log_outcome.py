@@ -45,6 +45,7 @@ def main():
     a.add_argument("--text-file")
     u = sub.add_parser("update")
     u.add_argument("--url", required=True)
+    u.add_argument("--observed_at")
     for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases"):
         u.add_argument(f"--{k}", type=int)
     l = sub.add_parser("list")
@@ -90,7 +91,7 @@ def main():
         args.url = canonical_url(args.url)
         if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
-        row = {"type": "snapshot", "ts": now, "url": args.url}
+        row = {"type": "snapshot", "ts": now, "url": args.url, "observed_at": args.observed_at or now}
         row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases")
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
