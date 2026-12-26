@@ -32,7 +32,7 @@ def load():
     return [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 def append(row):
-    DATA.parent.mkdir(parents=True, exist_ok=True)
+    DATA.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with DATA.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -96,7 +96,7 @@ def main():
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
             print("指標不可為負數"); raise SystemExit(1)
-        if not any(k in row for k in ("views","likes","comments","replies","downloads","trial_starts","paid_conversions")):
+        if not any(isinstance(v,int) for k,v in row.items() if k not in ("type","ts","url","observed_at")):
             print("拒絕空 update：至少給一個指標"); raise SystemExit(1)
         append(row); print("snapshot", args.url)
     else:

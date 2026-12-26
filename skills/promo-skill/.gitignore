@@ -2,3 +2,5 @@ data/*
 !data/.gitkeep
 style_profile.md
 voice_quick.md
+projects.local.md
+patterns.local.md
