@@ -25,12 +25,14 @@ for url, post in posts.items():
 if not groups:
     print("無可比案例（需要同 cohort 且有成效快照）"); raise SystemExit
 for key, ss in sorted(groups.items()):
-    likes = [s["likes"] for s in ss if s.get("likes") is not None]
     if "?" in key:
         print(key, "cohort 欄位缺失，不比較"); continue
-    if len(ss) < 3:
-        print(key, "n=", len(ss), "樣本太少，只列原始 likes:", likes); continue
-    views = [s["views"] for s in ss if s.get("views") is not None]
-    print(key, "n=", len(ss), "likes_median=", statistics.median(likes) if likes else None,
-          "views_median=", statistics.median(views) if views else None)
+    out = []
+    for metric in ("likes","views","downloads","stars","comments","follows"):
+        vals = [s[metric] for s in ss if s.get(metric) is not None]
+        if len(vals) >= 3:
+            out.append(f"{metric}_median={statistics.median(vals)}(n={len(vals)})")
+        elif vals:
+            out.append(f"{metric}={vals}(n={len(vals)},樣本太少)")
+    print(key, "posts=", len(ss), " ".join(out))
 print("注意：小樣本只當 hypothesis，不升級規則；檢查 confound（主題/時段/媒體類型）。")

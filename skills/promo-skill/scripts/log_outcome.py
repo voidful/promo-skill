@@ -30,7 +30,7 @@ def main():
         a.add_argument(f"--{k}", required=(k in ("platform", "project", "url")))
     u = sub.add_parser("update")
     u.add_argument("--url", required=True)
-    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads"):
+    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars"):
         u.add_argument(f"--{k}", type=int)
     l = sub.add_parser("list")
     l.add_argument("--platform"); l.add_argument("--project")
@@ -48,7 +48,11 @@ def main():
             print("goal 必須是 reach/discussion/downloads/stars/trust/followers"); raise SystemExit(1)
         if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
             print("formula 必須是 F1-F13"); raise SystemExit(1)
-        if not args.url.startswith("https://"):
+        args.url = args.url.strip().rstrip("/")
+        if args.media_type: args.media_type = args.media_type.strip().lower()
+        if args.goal: args.goal = args.goal.strip().lower()
+        if args.project: args.project = args.project.strip().lower()
+        if not args.url.startswith("https://") or "." not in args.url[8:].split("/")[0]:
             print("URL 必須是 https:// 開頭"); raise SystemExit(1)
         if not args.url.startswith("http"):
             print("URL 格式錯誤"); raise SystemExit(1)
@@ -67,7 +71,7 @@ def main():
         if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
         row = {"type": "snapshot", "ts": now, "url": args.url}
-        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads")
+        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars")
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
             print("指標不可為負數"); raise SystemExit(1)
