@@ -96,7 +96,7 @@ def main():
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
             print("指標不可為負數"); raise SystemExit(1)
-        if len(row) <= 3:
+        if not any(k in row for k in ("views","likes","comments","replies","downloads","trial_starts","paid_conversions")):
             print("拒絕空 update：至少給一個指標"); raise SystemExit(1)
         append(row); print("snapshot", args.url)
     else:

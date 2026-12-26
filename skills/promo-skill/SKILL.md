@@ -33,7 +33,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 
 ## 快速發一篇（預設路徑）
 1. Intake 四問 → 2. 選公式寫 3-6 行草稿 → 3. 給使用者確認 → 4. 發布或交草稿請使用者貼回 URL
-5. 記錄：`python3 <skill目錄>/scripts/log_outcome.py add --platform threads --project <專案> --formula <F> --media_type <video|image|text> --goal <reach|discussion|downloads|stars> --url <URL> --text "<全文>"`
+5. 記錄：`python3 <skill目錄>/scripts/log_outcome.py add --platform threads --project <專案> --formula <F> --media_type <video|image|text> --goal <reach|discussion|downloads|stars> --url <URL> --text-file <全文檔案>`
 6. 24/72h 補快照：`python3 <skill目錄>/scripts/log_outcome.py update --url <URL> --views N --likes N --comments N`
 
 ## Draft 流程
