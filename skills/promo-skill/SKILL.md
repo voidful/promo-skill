@@ -49,7 +49,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 
 ## 參考文件索引
 - formulas.md 公式庫 F1-F13｜hooks.md 鉤子庫｜media.md 圖文影音
-- platforms.md 平台指南｜launch.md 上線 playbook｜calendar.md 內容日曆
+- platforms.md 平台指南｜meta-platforms.md Meta 排序原則｜launch.md 上線 playbook｜calendar.md 內容日曆
 - comments.md 留言運營｜glossary.md 術語/English｜checklist.md 發布檢查｜audience-test.md 模擬受眾
 - rules.md 規則｜evaluation.md 評估｜planning.md 規劃｜voice.md 聲線｜projects.md 專案卡
 
