@@ -62,10 +62,10 @@ def main():
         if args.formula: args.formula = args.formula.strip().upper()
         if args.platform not in ("threads","facebook","instagram","x","github","appstore"):
             print("platform 必須是 threads/facebook/instagram/x/github/appstore"); raise SystemExit(1)
-        if args.media_type and args.media_type not in ("video","image","text"):
-            print("media_type 必須是 video/image/text"); raise SystemExit(1)
-        if args.goal and args.goal not in ("reach","discussion","downloads","stars","trust","followers","sales","trials","subscriptions"):
-            print("goal 必須是 reach/discussion/downloads/stars/trust/followers/sales/trials/subscriptions"); raise SystemExit(1)
+        if args.media_type and args.media_type not in ("video","image","text","audio","gif"):
+            print("media_type 必須是 video/image/text/audio/gif"); raise SystemExit(1)
+        if args.goal and args.goal not in ("reach","discussion","downloads","stars","trust","followers","sales","trials","subscriptions","wishlist","listens","citations","leads"):
+            print("goal 必須是 reach/discussion/downloads/stars/trust/followers/sales/trials/subscriptions/wishlist/listens/citations/leads"); raise SystemExit(1)
         if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
             print("formula 必須是 F1-F13"); raise SystemExit(1)
         args.url = canonical_url(args.url)
