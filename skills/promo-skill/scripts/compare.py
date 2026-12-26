@@ -20,12 +20,14 @@ for url, post in posts.items():
     if a.platform and post["platform"] != a.platform: continue
     s = snaps.get(url, {})
     if not any(s.get(k) is not None for k in ("likes","views","downloads","clicks")): continue
-    key = (post["platform"], post.get("media_type") or "?", post.get("goal") or "?", post.get("formula") or "?")
+    key = (post["platform"], post.get("project") or "?", post.get("media_type") or "?", post.get("goal") or "?")
     groups.setdefault(key, []).append(s)
 if not groups:
     print("無可比案例（需要同 cohort 且有成效快照）"); raise SystemExit
 for key, ss in sorted(groups.items()):
     likes = [s["likes"] for s in ss if s.get("likes") is not None]
+    if "?" in key:
+        print(key, "cohort 欄位缺失，不比較"); continue
     if len(ss) < 3:
         print(key, "n=", len(ss), "樣本太少，只列原始 likes:", likes); continue
     views = [s["views"] for s in ss if s.get("views") is not None]

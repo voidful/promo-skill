@@ -38,6 +38,18 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
 
     if args.cmd == "add":
+        args.platform = (args.platform or "").strip().lower()
+        if args.formula: args.formula = args.formula.strip().upper()
+        if args.platform not in ("threads","facebook","instagram","x","github","appstore"):
+            print("platform 必須是 threads/facebook/instagram/x/github/appstore"); raise SystemExit(1)
+        if args.media_type and args.media_type not in ("video","image","text"):
+            print("media_type 必須是 video/image/text"); raise SystemExit(1)
+        if args.goal and args.goal not in ("reach","discussion","downloads","stars","trust","followers"):
+            print("goal 必須是 reach/discussion/downloads/stars/trust/followers"); raise SystemExit(1)
+        if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
+            print("formula 必須是 F1-F13"); raise SystemExit(1)
+        if not args.url.startswith("https://"):
+            print("URL 必須是 https:// 開頭"); raise SystemExit(1)
         if not args.url.startswith("http"):
             print("URL 格式錯誤"); raise SystemExit(1)
         if any(r["type"]=="post" and r["url"]==args.url for r in load()):
@@ -52,6 +64,8 @@ def main():
                 "text_sha256": hashlib.sha256(text.encode()).hexdigest() if text else None})
         print("logged", args.url)
     elif args.cmd == "update":
+        if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
+            print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
         row = {"type": "snapshot", "ts": now, "url": args.url}
         row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads")
                     if getattr(args, k) is not None})
