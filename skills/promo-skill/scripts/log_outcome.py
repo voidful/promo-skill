@@ -14,6 +14,7 @@ def canonical_url(u):
     host = (p.hostname or "").lower()
     if host.startswith("www."): host = host[4:]
     if host == "threads.net": host = "threads.com"
+    if host in ("twitter.com", "mobile.twitter.com", "mobile.x.com"): host = "x.com"
     path = p.path.rstrip("/")
     from urllib.parse import parse_qs
     q = parse_qs(p.query)
@@ -45,13 +46,13 @@ def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
-    for k in ("platform", "project", "formula", "url", "text", "media_type", "goal", "hook", "cta", "published_at"):
+    for k in ("platform", "project", "formula", "url", "text", "media_type", "goal", "hook", "cta", "published_at", "language"):
         a.add_argument(f"--{k}", required=(k in ("platform", "project", "url")))
     a.add_argument("--text-file")
     u = sub.add_parser("update")
     u.add_argument("--url", required=True)
     u.add_argument("--observed_at")
-    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases", "wishlists", "listens", "citations"):
+    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "quotes", "bookmarks", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases", "wishlists", "listens", "citations"):
         u.add_argument(f"--{k}", type=int)
     l = sub.add_parser("list")
     l.add_argument("--platform"); l.add_argument("--project")
@@ -63,6 +64,11 @@ def main():
         if args.media_type: args.media_type = args.media_type.strip().lower()
         if args.goal: args.goal = args.goal.strip().lower()
         if args.project: args.project = args.project.strip().lower()
+        if args.language:
+            lang = args.language.strip()
+            if lang.lower() == "zh-tw": lang = "zh-TW"
+            elif lang.lower() == "en": lang = "en"
+            args.language = lang
         args.url = canonical_url(args.url)
         if args.formula: args.formula = args.formula.strip().upper()
         if args.platform not in ("threads","facebook","instagram","x","github","appstore"):
@@ -73,6 +79,8 @@ def main():
             print("goal 必須是 reach/discussion/downloads/stars/trust/followers/sales/trials/subscriptions/wishlist/listens/citations/leads"); raise SystemExit(1)
         if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
             print("formula 必須是 F1-F13"); raise SystemExit(1)
+        if args.language and args.language not in ("en", "zh-TW"):
+            print("language 必須是 en 或 zh-TW"); raise SystemExit(1)
         args.url = canonical_url(args.url)
         if args.media_type: args.media_type = args.media_type.strip().lower()
         if args.goal: args.goal = args.goal.strip().lower()
@@ -87,7 +95,7 @@ def main():
         append({"type": "post", "ts": now, "platform": args.platform,
                 "project": args.project, "formula": args.formula, "url": args.url,
                 "media_type": args.media_type, "goal": args.goal,
-                "hook": args.hook, "cta": args.cta,
+                "hook": args.hook, "cta": args.cta, "language": args.language,
                 "published_at": args.published_at or now,
                 "text": text, "text_len": len(text),
                 "text_sha256": hashlib.sha256(text.encode()).hexdigest() if text else None})
@@ -97,7 +105,7 @@ def main():
         if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
         row = {"type": "snapshot", "ts": now, "url": args.url, "observed_at": args.observed_at or now}
-        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases", "wishlists", "listens", "citations")
+        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "quotes", "bookmarks", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts", "paid_conversions", "purchases", "wishlists", "listens", "citations")
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
             print("指標不可為負數"); raise SystemExit(1)

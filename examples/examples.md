@@ -19,6 +19,22 @@ InkLayer！！手寫、PDF、電子書同一個畫布！！
 3–10 秒錄音克隆自己的聲音，留言有 prompt
 ```
 
+## X 原創貼文（英文；數字須換成真實查證值）
+```
+We released an open demo of Taiwanese Mandarin TTS.
+Type a sentence, hear the voice, then open the model card.
+What should the next eval set include?
+https://example.com/model
+```
+
+## X 原創貼文（臺灣繁體中文；與英文版分開，不混寫）
+```
+我們公開了一個臺灣華語語音合成 demo。
+先聽結果，再看模型卡與限制。
+下一輪評測你最想加哪一種句子？
+https://example.com/model
+```
+
 ## F11 數據復盤
 ```
 昨天那篇 940 讚，今天這篇 19 讚
