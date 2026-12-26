@@ -28,7 +28,7 @@ for key, ss in sorted(groups.items()):
     if "?" in key:
         print(key, "cohort 欄位缺失，不比較"); continue
     out = []
-    for metric in ("likes","views","replies","reposts","profile_visits","clicks","downloads","stars","comments","follows","trial_starts","paid_conversions","purchases"):
+    for metric in ("likes","views","replies","reposts","profile_visits","clicks","downloads","stars","comments","follows","trial_starts","paid_conversions","purchases","wishlists","listens","citations"):
         vals = [s[metric] for s in ss if s.get(metric) is not None]
         if len(vals) >= 3:
             out.append(f"{metric}_median={statistics.median(vals)}(n={len(vals)})")
