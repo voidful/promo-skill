@@ -12,7 +12,14 @@
 ## Facebook 個人頁 / IG
 - Reels 首幀變化+字幕；文案輔助，CTA 一個
 ## X
-- 英文短句、數字鉤子、thread 第一則獨立成立
+- 寫 X 草稿前讀 references/x-algorithm.md。該檔區分程式事實與推論，並註明公開演算法可能與線上不同。
+- 主宣布用原創貼文，第一屏寫結果；英文與臺灣繁體中文分開成兩則完整草稿。
+- 論文、repo、demo 連結可以放正文，但貼文本身要能看懂。不要只丟連結。
+- 一個 CTA：具體問題、可重現步驟，或請讀者看連結。不要求按讚、轉發、複製連結。
+- 回覆、引用、轉發留給發布後的真實對話；預設情況下，未追蹤作者的回覆不會進入圈外讀者的 For You。
+- 有 demo 就附上，前幾秒出現結果並加字幕。不為了未定義的影片權重硬做影片。
+- 未經使用者當輪確認不發布。
+- 指標分開讀：views、likes、replies、reposts、quotes、bookmarks、profile visits、follows、link clicks。2h / 24h / 48h 各記一次。
 ## GitHub
 - README 標題放戰績數字；首圖 demo GIF；release notes 白話詳盡坦承限制
 - 一段 prompt/一行指令安裝，複製貼上就能用

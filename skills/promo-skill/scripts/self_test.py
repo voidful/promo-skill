@@ -11,6 +11,12 @@ r = run("log_outcome.py","add","--platform","threads","--project","test","--form
 assert r.returncode == 0, r.stderr
 r = run("log_outcome.py","update","--url","https://threads.com/@a/post/ABC","--likes","10","--trial_starts","3","--paid_conversions","1")
 assert r.returncode == 0, r.stderr
+r = run("log_outcome.py","add","--platform","x","--project","test","--formula","F9","--media_type","text","--goal","stars","--language","zh-TW","--url","https://twitter.com/a/status/123?s=20","--text","公開 demo")
+assert r.returncode == 0, r.stderr
+r = run("log_outcome.py","update","--url","https://x.com/a/status/123","--views","40","--likes","3","--replies","2","--quotes","1","--bookmarks","4")
+assert r.returncode == 0, r.stderr
+r = run("log_outcome.py","add","--platform","x","--project","test","--formula","F9","--media_type","text","--goal","stars","--language","zh-CN","--url","https://x.com/a/status/456","--text","bad lang")
+assert r.returncode != 0
 r = run("log_outcome.py","add","--platform","bad","--project","t","--url","https://x.com/1","--text","x")
 assert r.returncode != 0
 r = run("compare.py")

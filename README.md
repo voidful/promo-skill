@@ -28,12 +28,15 @@ cp -r skills/promo-skill ~/.codex/skills/
 - `skills/promo-skill/references/projects.md` — 專案資料卡（填自己的）
 - `skills/promo-skill/scripts/log_outcome.py` — 成效記錄（本機 JSONL）
 - `skills/promo-skill/references/media.md` — 圖文影音 demo 製作
+- `skills/promo-skill/references/x-algorithm.md` — X For You 開源演算法：程式事實、推論、來源與限制
 - `skills/promo-skill/references/audience-test.md` — 模擬受眾測試
 - `skills/promo-skill/data/` — 私人成效數據（gitignore，不公開）
 - `examples/examples.md` — 貼文範例
 
 ## 致謝
 機制參考 Hao0321/claude-skill-social-post（MIT）公開方法與 voidful/sims 模擬使用者方法論；
+X 段落對照 xai-org/x-algorithm（查證 2026-12-26）與較早的 twitter/the-algorithm、twitter/the-algorithm-ml。
+公開演算法可能與線上 production 不同；權重是預測機率的乘數，不是互動次數。
 公式骨架、聲線與成效數據為本專案原創/私人。
 
 ## License

@@ -8,6 +8,8 @@
 5. Conversion：追蹤、個人頁動作、連結點擊、下載
 6. Packaging：首幀、標題、文案、語言、長度、CTA
 
+X 另見 references/x-algorithm.md：2h / 24h / 48h 快照；views、likes、replies、reposts、quotes、bookmarks、profile visits、follows、link clicks 分開讀。不要把公開權重加成自訂「演算法分數」。英文與臺灣繁體中文貼文不混比。
+
 指標規則：
 - null 是缺失，0 是平台回報零，不混用
 - 衍生率必須寫明分子、分母、範圍

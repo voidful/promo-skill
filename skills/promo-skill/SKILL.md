@@ -1,6 +1,6 @@
 ---
 name: promo-skill
-description: 宣傳獨立開發者的各種專案（app、開源模型、工具、研究）。使用者說「宣傳」「推廣」「寫貼文」「發 Threads/FB」「記錄成效」「比較貼文」「排內容」時使用。短、吸引人、參考高曝光帖文、不說缺點。Promote a product/app/open-source project with short attention-grabbing posts, demos and outcome tracking.
+description: 宣傳獨立開發者的各種專案（app、開源模型、工具、研究）。使用者說「宣傳」「推廣」「寫貼文」「發 Threads/FB/X」「記錄成效」「比較貼文」「排內容」時使用。短、吸引人、參考高曝光帖文、不說缺點。Promote a product/app/open-source project with short attention-grabbing posts, demos and outcome tracking. X drafts follow the open-source For You algorithm notes; publishing still needs the user's approval.
 ---
 
 # Promo Skill
@@ -19,26 +19,27 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 | 模式 | 觸發 | 做什麼 |
 |---|---|---|
 | Plan | 排內容、規劃 | 依專案資料卡排 7-14 天內容：demo、痛點文、數字文、感謝文輪替 |
-| Draft | 宣傳 X、寫貼文 | 讀 references/projects.md 對應專案卡 + references/formulas.md 選公式，產出草稿 |
+| Draft | 宣傳 X、寫貼文 | 讀 references/projects.md 對應專案卡 + references/formulas.md 選公式，產出草稿。平台是 X 時先讀 references/x-algorithm.md |
 | Publish | 就這樣發 | 經使用者當輪確認後才發布；發布後記錄連結 |
 | Log | 記錄成效 | 用 scripts/log_outcome.py 把曝光/讚/留言/特徵寫進本機 data/outcomes.jsonl |
-| Compare | 比較貼文、找 pattern | 只跟同平台、同類型（圖文/影片）、同專案或同類專案比較；不亂歸因發文時間 |
+| Compare | 比較貼文、找 pattern | 只跟同平台、同類型（圖文/影片）、同專案或同類專案比較；X 另要求同語言。不亂歸因發文時間 |
 | Test | 測草稿、模擬受眾 | 依 references/audience-test.md 派模擬讀者測停留/理解/行動/記憶，先鎖標準再計分 |
 | Reply | 回留言 | 草擬回覆：感謝、回答實用問題、把需求問題記成下一支 demo 題材 |
 
 ## Intake（先問清楚，缺的不要猜）
 使用者沒講明時先問最小集：哪個專案？主目標（觸及/討論/下載/star）？有素材（圖/影片）嗎？只要草稿還是要發布？
-缺專案或主目標必問；其餘給預設並標示「假設：…」。新專案先建專案卡，缺欄位寫 [待查證]，不填猜測值。
+缺專案或主目標必問；其餘給預設並標示「假設：…」。平台是 X 且使用者沒指定語言時，問要英文、臺灣繁體中文，或兩則分開的草稿。新專案先建專案卡，缺欄位寫 [待查證]，不填猜測值。
 數字證據是選填：沒有查證過的數字就不用，絕不為了填公式槽捏造。每個宣稱記 claim ledger：宣稱｜來源｜查證日期。
 
 ## 快速發一篇（預設路徑）
 1. Intake 四問 → 2. 選公式寫 3-6 行草稿 → 3. 過 checklist（揭露/授權/可及性）→ 4. 給使用者確認 → 5. 發布或交草稿請使用者貼回 URL
 5. 記錄：`python3 <skill目錄>/scripts/log_outcome.py add --platform threads --project <專案> --formula <F> --media_type <video|image|text> --goal <reach|discussion|downloads|stars> --url <URL> --text-file <全文檔案>`
 6. 24/72h 補快照：`python3 <skill目錄>/scripts/log_outcome.py update --url <URL> --views N --likes N --comments N`
+X 貼文改記 2h、24h、48h，並盡量補 replies、reposts、quotes、bookmarks、profile_visits、follows、clicks。沒有的指標留空，不填 0。
 
 ## Draft 流程
 1. 讀專案卡（references/projects.md 範例 + projects.local.md 私人卡，後者優先），確認：目標用戶、最大賣點、連結、價格/授權；數字證據有查證才用。
-2. 選公式（formulas.md），一篇只用一個公式、一個賣點。
+2. 選公式（formulas.md），一篇只用一個公式、一個賣點。平台是 X 時，依 references/x-algorithm.md 寫成可獨立成立的原創貼文；英文與臺灣繁體中文不要混在同一則充數。
 3. 上線主文/首發/付費推廣先跑 Test 模式；日常貼文 3 人快檢或跳過。修掉「擋住」級問題。
 4. 過 references/checklist.md 每一項（含訂閱揭露、AI 標示、聲音授權確認）。
 5. 寫草稿給使用者看，**未經確認不發布**。
@@ -49,7 +50,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 
 ## 參考文件索引
 - formulas.md 公式庫 F1-F13｜hooks.md 鉤子庫｜media.md 圖文影音
-- platforms.md 平台指南｜meta-platforms.md Meta 排序原則｜launch.md 上線 playbook｜calendar.md 內容日曆
+- platforms.md 平台指南｜x-algorithm.md X For You 開源演算法｜meta-platforms.md Meta 排序原則｜launch.md 上線 playbook｜calendar.md 內容日曆
 - comments.md 留言運營｜glossary.md 術語/English｜checklist.md 發布檢查｜audience-test.md 模擬受眾
 - rules.md 規則｜evaluation.md 評估｜planning.md 規劃｜voice.md 聲線｜projects.md 專案卡
 
@@ -57,11 +58,12 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 - Threads：短、口語、第一行就是鉤子；連結可放正文末或留言。
 - FB 社群：正文不放連結，留言放；先講痛點再講產品；遵守版規。
 - FB 個人頁/IG：影片 demo 優先，文案輔助。
+- X：原創貼文第一則獨立成立；細節見 platforms.md 與 x-algorithm.md。公開權重不是成效保證，發布前仍須使用者確認。
 - GitHub：README 標題放戰績數字；release notes 白話詳盡、坦承限制——那是信任行銷，與推廣文分工。
 
 ## 成效閉環
-- 每篇發布後記錄：平台、專案、公式、賣點、長度、發布時間、連結。
-- 24-72 小時後補曝光/讚/留言/分享。
+- 每篇發布後記錄：平台、專案、公式、賣點、長度、發布時間、連結。X 另記語言（en 或 zh-TW）。
+- 24-72 小時後補曝光/讚/留言/分享。X 在 2h、24h、48h 補快照。
 - Compare 時只比同 cohort；新 pattern 只是候選，經使用者確認才寫進 formulas.md。
 - 私人數據只存本機 data/，不提交公開 repo。
 

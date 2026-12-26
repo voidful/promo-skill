@@ -9,4 +9,5 @@
 ## English Quickstart
 Say "promote my app on Threads": intake (project/goal/assets/draft-or-post) →
 pick formula → 3-6 line draft → confirm → post or hand back draft → log outcome.
+For X, read references/x-algorithm.md first. Draft in English or Taiwan Traditional Chinese, not a mixed stub. The user must approve before anything is published.
 Never invent numbers. DO NOT use inklayer.com (for-sale domain); InkLayer is inklayer.app.
