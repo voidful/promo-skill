@@ -22,6 +22,7 @@ def canonical_url(u):
     return f"https://{host}{path}{qs}"
 from datetime import datetime, timezone
 from pathlib import Path
+import pathlib
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "outcomes.jsonl"
 
@@ -41,9 +42,10 @@ def main():
     a = sub.add_parser("add")
     for k in ("platform", "project", "formula", "url", "text", "media_type", "goal", "hook", "cta", "published_at"):
         a.add_argument(f"--{k}", required=(k in ("platform", "project", "url")))
+    a.add_argument("--text-file")
     u = sub.add_parser("update")
     u.add_argument("--url", required=True)
-    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars"):
+    for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "trial_starts"):
         u.add_argument(f"--{k}", type=int)
     l = sub.add_parser("list")
     l.add_argument("--platform"); l.add_argument("--project")
@@ -61,8 +63,8 @@ def main():
             print("platform 必須是 threads/facebook/instagram/x/github/appstore"); raise SystemExit(1)
         if args.media_type and args.media_type not in ("video","image","text"):
             print("media_type 必須是 video/image/text"); raise SystemExit(1)
-        if args.goal and args.goal not in ("reach","discussion","downloads","stars","trust","followers"):
-            print("goal 必須是 reach/discussion/downloads/stars/trust/followers"); raise SystemExit(1)
+        if args.goal and args.goal not in ("reach","discussion","downloads","stars","trust","followers","sales","trials","subscriptions"):
+            print("goal 必須是 reach/discussion/downloads/stars/trust/followers/sales/trials/subscriptions"); raise SystemExit(1)
         if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
             print("formula 必須是 F1-F13"); raise SystemExit(1)
         args.url = canonical_url(args.url)
@@ -75,7 +77,7 @@ def main():
             print("URL 格式錯誤"); raise SystemExit(1)
         if any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("重複 URL，拒絕覆蓋"); raise SystemExit(1)
-        text = args.text or ""
+        text = pathlib.Path(args.text_file).read_text(encoding="utf-8") if args.text_file else (args.text or "")
         append({"type": "post", "ts": now, "platform": args.platform,
                 "project": args.project, "formula": args.formula, "url": args.url,
                 "media_type": args.media_type, "goal": args.goal,
@@ -89,7 +91,7 @@ def main():
         if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
         row = {"type": "snapshot", "ts": now, "url": args.url}
-        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars")
+        row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads", "stars", "paid_conversions")
                     if getattr(args, k) is not None})
         if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
             print("指標不可為負數"); raise SystemExit(1)
