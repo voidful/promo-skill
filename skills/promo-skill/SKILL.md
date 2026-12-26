@@ -37,7 +37,7 @@ description: 宣傳獨立開發者的各種專案（app、開源模型、工具�
 6. 24/72h 補快照：`python3 <skill目錄>/scripts/log_outcome.py update --url <URL> --views N --likes N --comments N`
 
 ## Draft 流程
-1. 讀專案卡，確認：目標用戶、最大賣點、連結、價格/授權；數字證據有查證才用。
+1. 讀專案卡（references/projects.md 範例 + projects.local.md 私人卡，後者優先），確認：目標用戶、最大賣點、連結、價格/授權；數字證據有查證才用。
 2. 選公式（formulas.md），一篇只用一個公式、一個賣點。
 3. 上線主文/首發/付費推廣先跑 Test 模式；日常貼文 3 人快檢或跳過。修掉「擋住」級問題。
 4. 過 references/checklist.md 每一項（含訂閱揭露、AI 標示、聲音授權確認）。
