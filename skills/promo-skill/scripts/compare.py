@@ -19,8 +19,8 @@ groups = {}
 for url, post in posts.items():
     if a.platform and post["platform"] != a.platform: continue
     s = snaps.get(url, {})
-    if not any(s.get(k) is not None for k in ("likes","views","downloads","clicks")): continue
-    key = (post["platform"], post.get("project") or "?", post.get("media_type") or "?", post.get("goal") or "?")
+    if not any(s.get(k) is not None for k in ("likes","views","downloads","stars","comments","follows","clicks")): continue
+    key = (post["platform"], post.get("project") or "?", post.get("media_type") or "?", post.get("goal") or "?", post.get("formula") or "?")
     groups.setdefault(key, []).append(s)
 if not groups:
     print("無可比案例（需要同 cohort 且有成效快照）"); raise SystemExit

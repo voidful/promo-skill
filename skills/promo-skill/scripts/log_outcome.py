@@ -7,6 +7,15 @@
   log_outcome.py list [--platform threads] [--project inklayer]
 """
 import argparse, hashlib, json, sys
+from urllib.parse import urlparse
+def canonical_url(u):
+    u = u.strip()
+    p = urlparse(u)
+    host = (p.hostname or "").lower()
+    if host.startswith("www."): host = host[4:]
+    if host == "threads.net": host = "threads.com"
+    path = p.path.rstrip("/")
+    return f"https://{host}{path}"
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,7 +51,7 @@ def main():
         if args.media_type: args.media_type = args.media_type.strip().lower()
         if args.goal: args.goal = args.goal.strip().lower()
         if args.project: args.project = args.project.strip().lower()
-        args.url = args.url.strip().rstrip("/")
+        args.url = canonical_url(args.url)
         if args.formula: args.formula = args.formula.strip().upper()
         if args.platform not in ("threads","facebook","instagram","x","github","appstore"):
             print("platform 必須是 threads/facebook/instagram/x/github/appstore"); raise SystemExit(1)
@@ -52,7 +61,7 @@ def main():
             print("goal 必須是 reach/discussion/downloads/stars/trust/followers"); raise SystemExit(1)
         if args.formula and args.formula not in [f"F{i}" for i in range(1,14)]:
             print("formula 必須是 F1-F13"); raise SystemExit(1)
-        args.url = args.url.strip().rstrip("/")
+        args.url = canonical_url(args.url)
         if args.media_type: args.media_type = args.media_type.strip().lower()
         if args.goal: args.goal = args.goal.strip().lower()
         if args.project: args.project = args.project.strip().lower()
@@ -72,6 +81,7 @@ def main():
                 "text_sha256": hashlib.sha256(text.encode()).hexdigest() if text else None})
         print("logged", args.url)
     elif args.cmd == "update":
+        args.url = canonical_url(args.url)
         if not any(r["type"]=="post" and r["url"]==args.url for r in load()):
             print("找不到這篇貼文，先 add 再 update"); raise SystemExit(1)
         row = {"type": "snapshot", "ts": now, "url": args.url}
