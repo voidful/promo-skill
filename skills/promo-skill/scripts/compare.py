@@ -6,7 +6,12 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data" / "outcomes.jsonl"
 p = argparse.ArgumentParser(); p.add_argument("--platform")
 a = p.parse_args()
-rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()] if DATA.exists() else []
+rows = []
+if DATA.exists():
+    for i,l in enumerate(DATA.read_text(encoding="utf-8",errors="replace").splitlines(),1):
+        if not l.strip(): continue
+        try: rows.append(json.loads(l))
+        except Exception: print(f"警告：第{i}行損壞，已跳過")
 posts = {r["url"]: r for r in rows if r["type"] == "post"}
 snaps = {}
 for r in rows:

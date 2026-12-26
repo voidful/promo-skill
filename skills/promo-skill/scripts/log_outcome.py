@@ -29,7 +29,12 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "outcomes.jsonl"
 def load():
     if not DATA.exists():
         return []
-    return [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows=[]
+    for i,l in enumerate(DATA.read_text(encoding="utf-8",errors="replace").splitlines(),1):
+        if not l.strip(): continue
+        try: rows.append(json.loads(l))
+        except Exception: print(f"警告：第{i}行損壞，已跳過")
+    return rows
 
 def append(row):
     DATA.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
