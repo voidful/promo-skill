@@ -15,7 +15,11 @@ def canonical_url(u):
     if host.startswith("www."): host = host[4:]
     if host == "threads.net": host = "threads.com"
     path = p.path.rstrip("/")
-    return f"https://{host}{path}"
+    from urllib.parse import parse_qs
+    q = parse_qs(p.query)
+    keep = {k: q[k][0] for k in ("fbid","v","id") if k in q}
+    qs = ("?" + "&".join(f"{k}={v}" for k,v in keep.items())) if keep else ""
+    return f"https://{host}{path}{qs}"
 from datetime import datetime, timezone
 from pathlib import Path
 
