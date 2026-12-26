@@ -38,6 +38,10 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
 
     if args.cmd == "add":
+        if not args.url.startswith("http"):
+            print("URL 格式錯誤"); raise SystemExit(1)
+        if any(r["type"]=="post" and r["url"]==args.url for r in load()):
+            print("重複 URL，拒絕覆蓋"); raise SystemExit(1)
         text = args.text or ""
         append({"type": "post", "ts": now, "platform": args.platform,
                 "project": args.project, "formula": args.formula, "url": args.url,
@@ -51,6 +55,8 @@ def main():
         row = {"type": "snapshot", "ts": now, "url": args.url}
         row.update({k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "replies", "reposts", "profile_visits", "follows", "clicks", "downloads")
                     if getattr(args, k) is not None})
+        if any(v is not None and v < 0 for v in row.values() if isinstance(v, int)):
+            print("指標不可為負數"); raise SystemExit(1)
         if len(row) <= 3:
             print("拒絕空 update：至少給一個指標"); raise SystemExit(1)
         append(row); print("snapshot", args.url)
@@ -61,7 +67,10 @@ def main():
         snaps = {}
         for r in load():
             if r["type"] == "snapshot":
-                snaps[r["url"]] = r
+                cur = snaps.setdefault(r["url"], {})
+                for k, v in r.items():
+                    if v is not None and k not in ("type", "url"):
+                        cur[k] = v
         for r in posts:
             s = snaps.get(r["url"], {})
             print(r["ts"][:10], r["platform"], r["project"], r.get("formula"),
