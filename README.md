@@ -5,6 +5,8 @@
 靈感來自公開案例研究（Hao0321 的 social-post / Editkin / Myriakin 生態），
 但公式、聲線與數據皆為本專案原創，私人成效數據只存本機、不進 repo。
 
+[技能目錄](skills) · [使用範例](examples) · [授權條款](LICENSE)
+
 ## 安裝
 
 Claude Code：
